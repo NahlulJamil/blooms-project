@@ -1,32 +1,31 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package blooms;
+package blooms.model;
 
 /**
- *
- * @author Nahlul Jamil
+ * Model data ulasan untuk sebuah tanaman.
  */
 public class Ulasan {
-    private int id_ulasan;
+
+    private int idUlasan;
     private String ulasan;
     private int rating;
     private Tanaman tanaman;
 
-    public Ulasan(int id_ulasan, String ulasan, int rating, Tanaman tanaman) {
-        this.id_ulasan = id_ulasan;
+    public Ulasan() {
+    }
+
+    public Ulasan(int idUlasan, String ulasan, int rating, Tanaman tanaman) {
+        this.idUlasan = idUlasan;
         this.ulasan = ulasan;
         this.rating = rating;
         this.tanaman = tanaman;
     }
 
-    public int getId_ulasan() {
-        return id_ulasan;
+    public int getIdUlasan() {
+        return idUlasan;
     }
 
-    public void setId_ulasan(int id_ulasan) {
-        this.id_ulasan = id_ulasan;
+    public void setIdUlasan(int idUlasan) {
+        this.idUlasan = idUlasan;
     }
 
     public String getUlasan() {
@@ -52,5 +51,11 @@ public class Ulasan {
     public void setTanaman(Tanaman tanaman) {
         this.tanaman = tanaman;
     }
-    
+
+    @Override
+    public String toString() {
+        String namaTanaman = tanaman == null ? "-" : tanaman.getNamaTanaman();
+        return String.format("[%d] %s | %d/5 | %s",
+                idUlasan, namaTanaman, rating, ulasan == null ? "" : ulasan);
+    }
 }

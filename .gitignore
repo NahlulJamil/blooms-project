@@ -1,0 +1,18 @@
+# Build output
+/build/
+/dist/
+*.class
+
+# IDE & konfigurasi lokal
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Log & file sistem
+*.log
+.DS_Store
+Thumbs.db
